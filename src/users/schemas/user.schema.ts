@@ -17,8 +17,11 @@ export class User {
   @Prop({ required: true })
   phoneNumber: string;
 
-  @Prop({ default: 'default-profile.png' })
-  profilePicture: string;
+    @Prop({ required: true })
+  preferredLocation: string;
+
+  @Prop({ required: true })
+  monthlyBudget: number;
 
   @Prop({ type: String, enum: ['tenant', 'landlord'], default: 'tenant' })
   role: string;

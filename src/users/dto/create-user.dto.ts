@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, Matches, MinLength, IsInt,Min } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -18,4 +18,12 @@ export class CreateUserDto {
 
   @Matches(/^\d{10}$/, { message: 'Phone number must be 10 digits' })
   phoneNumber: string;
+
+  @IsString()
+  @IsNotEmpty()
+  preferredLocation: string;
+
+  @IsInt()
+  @Min(1)
+  monthlyBudget: number;
 }
