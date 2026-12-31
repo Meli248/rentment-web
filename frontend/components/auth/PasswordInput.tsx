@@ -1,4 +1,5 @@
-﻿"use client";
+﻿// Password input with an eye button to show or hide the text.
+"use client";
 import { useState, type ComponentProps } from "react";
 
 export function PasswordInput(props: ComponentProps<"input">) {
@@ -16,3 +17,4 @@ export function PasswordInput(props: ComponentProps<"input">) {
     </div>
   );
 }
+

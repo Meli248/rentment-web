@@ -1,4 +1,5 @@
-﻿"use client";
+﻿// Login form. Rules are in lib/dto/login.dto.ts. TODO: call the backend.
+"use client";
 import "reflect-metadata";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,3 +27,4 @@ export function LoginForm() {
     </form>
   );
 }
+

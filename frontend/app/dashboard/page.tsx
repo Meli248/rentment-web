@@ -1,13 +1,10 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Sidebar } from "@/components/Sidebar";
 import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = { title: "Home | RentMate" };
 
-const menu = ["Explore", "Matches", "Activity", "Profile"];
-const manage = ["Roommates", "AI Matching", "Rent & Bills", "Viewings", "Maintenance", "Agreements", "Notifications"];
 const picks = [
   ["pick1.jpg", "Sunny 2BHK Flat", "Jhamsikhel, Lalitpur", "28,000", "2 Bed, 1 Bath, Wi-Fi"],
   ["pick2.jpg", "Cosy single room", "Baneshwor, Kathmandu", "8,500", "1 Bed, Shared bath"],
@@ -58,6 +55,7 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
 
 

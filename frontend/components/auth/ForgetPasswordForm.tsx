@@ -1,4 +1,5 @@
-﻿"use client";
+﻿// Forgot password form. TODO: send the reset email from the backend.
+"use client";
 import "reflect-metadata";
 import Link from "next/link";
 import { useState } from "react";
@@ -23,3 +24,4 @@ export function ForgetPasswordForm() {
     </form>
   );
 }
+

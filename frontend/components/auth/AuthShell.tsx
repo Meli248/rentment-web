@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+﻿// Shared design of the login, signup and forgot password pages.
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
 type Props = { art?: string; title: string; subtitle: string; tab?: "login" | "register"; children: React.ReactNode };
@@ -53,3 +54,4 @@ export function AuthShell({ title, subtitle, tab, children }: Props) {
     </main>
   );
 }
+

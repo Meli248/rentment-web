@@ -1,4 +1,5 @@
-﻿"use client";
+﻿// Signup form. Rules are in lib/dto/register.dto.ts. TODO: call the backend.
+"use client";
 import "reflect-metadata";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
@@ -41,3 +42,4 @@ export function RegisterForm() {
     </form>
   );
 }
+

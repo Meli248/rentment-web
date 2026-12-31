@@ -1,4 +1,4 @@
-import { IsIn, IsNotEmpty, Matches, MinLength } from "class-validator";
+﻿import { IsIn, IsNotEmpty, Matches, MinLength } from "class-validator";
 import { Match } from "./match.decorator";
 
 const EMAIL_OR_PHONE = /^(\d{10}|[^\s@]+@[^\s@]+\.[^\s@]+)$/;
@@ -11,6 +11,7 @@ export class RegisterDto {
   @Matches(EMAIL_OR_PHONE, { message: IDENTIFIER_MESSAGE })
   identifier = "";
 
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)/, { message: "Use at least one letter and one number." })
   @MinLength(8, { message: "Use at least 8 characters." })
   password = "";
 
