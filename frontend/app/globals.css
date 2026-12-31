@@ -1,0 +1,61 @@
+body { margin: 0; }
+.auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #ebf5fc; color: #102132; padding: 32px 20px; box-sizing: border-box; }
+.auth * { box-sizing: border-box; }
+.auth-grid { width: 100%; max-width: 1320px; display: grid; grid-template-columns: 1fr 500px; gap: 100px; align-items: center; }
+.auth-art { width: 100%; height: auto; }
+.auth h1 { font-size: 30px; font-weight: 900; margin: 0 0 8px; }
+.auth-sub { color: #718096; margin: 0 0 18px; }
+.auth-card { background: #fff; border-radius: 28px; padding: 24px; box-shadow: 0 8px 24px rgb(100 151 177 / 0.1); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #ebf3f6; border-radius: 99px; padding: 4px; margin-bottom: 22px; }
+.auth-tabs a { text-align: center; padding: 11px; border-radius: 99px; color: #718096; text-decoration: none; }
+.auth-tabs a[aria-current="page"] { background: #fff; box-shadow: 0 4px 10px rgb(0 0 0 / 0.05); }
+.auth form, .field { display: flex; flex-direction: column; }
+.auth form { gap: 20px; }
+.field { gap: 8px; border: 0; padding: 0; margin: 0; }
+.field label, .field legend { color: #718096; font-size: 15px; padding: 0; }
+.auth input:not([type="radio"]) { height: 54px; width: 100%; border: 1px solid #d5e4ec; border-radius: 22px; background: #f4f9fc; color: inherit; font: inherit; padding: 0 18px; }
+.auth input[aria-invalid="true"] { border-color: #c53030; }
+.error { color: #c53030; font-size: 14px; margin: 0; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.roles label { position: relative; text-align: center; padding: 11px; border: 1px solid #d5e4ec; border-radius: 99px; cursor: pointer; }
+.roles input { position: absolute; opacity: 0; }
+.roles label:has(:checked) { background: #ddf2f7; border-color: #0b5cff; color: #0b5cff; }
+.roles label:has(:focus-visible) { outline: 2px solid #0b5cff; }
+.btn { display: block; width: 100%; height: 56px; border-radius: 99px; font: inherit; font-size: 17px; cursor: pointer; }
+.btn-primary { background: #6497b2; border: 0; color: #fff; font-weight: 700; }
+.btn-google { background: #fff; border: 1px solid #d5e4ec; color: #102132; margin-top: 20px; }
+.auth-link { color: #3f7490; font-size: 14px; }
+.forgot { align-self: flex-end; }
+.center { display: block; text-align: center; margin-top: 18px; }
+@media (max-width: 900px) {
+  .auth-grid { grid-template-columns: minmax(0, 500px); justify-content: center; }
+  .auth-art { display: none; }
+}
+.auth meter { width: 100%; }
+/* Polish */
+.auth { position: relative; padding: 110px 20px 40px; background: radial-gradient(circle at 15% 85%, #d3e6f0 0, transparent 40%), radial-gradient(circle at 90% 10%, #dcecf5 0, transparent 35%), #ebf5fc; }
+.brand { position: absolute; top: 28px; left: 36px; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 900; color: #102132; text-decoration: none; }
+.brand-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #7296b0; color: #fff; }
+
+.auth h1 { font-size: 36px; letter-spacing: -0.5px; }
+.auth-card { padding: 30px; border: 1px solid #e1eef5; box-shadow: 0 24px 60px rgb(45 95 125 / 0.14); }
+.auth form { gap: 14px; }
+.field { gap: 6px; }
+.field label, .field legend { color: #41566b; font-weight: 700; font-size: 14px; }
+.auth input:not([type="radio"]) { height: 48px; border-radius: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+.auth input:not([type="radio"]):focus { outline: none; background: #fff; border-color: #4f86a5; box-shadow: 0 0 0 4px rgb(100 151 178 / 0.2); }
+
+.auth-tabs a[aria-current="page"] { color: #102132; font-weight: 700; }
+.roles label:has(:checked) { background: #e4f1f7; border-color: #3f7490; color: #24556f; }
+
+.btn { height: 52px; transition: background-color 0.2s, box-shadow 0.2s; }
+.btn:focus-visible { outline: 3px solid #102132; outline-offset: 2px; }
+.btn-primary { background: #437a99; box-shadow: 0 10px 22px rgb(67 122 153 / 0.3); }
+.btn-primary:hover { background: #35657f; }
+.btn-google { margin-top: 12px; }
+.btn-google:hover { background: #f4f9fc; }
+
+@media (max-width: 900px) {
+  .brand { left: 20px; font-size: 24px; }
+  .brand-icon { width: 46px; height: 46px; }
+}
