@@ -1,4 +1,4 @@
-﻿// Login form. Rules are in lib/dto/login.dto.ts.
+// Login form. Rules are in lib/dto/login.dto.ts.
 "use client";
 import "reflect-metadata";
 import Link from "next/link";
@@ -19,6 +19,7 @@ export function LoginForm() {
   const [serverError, setServerError] = useState("");
 
   async function onSubmit(values: LoginDto) {
+    alert("Ready to send to backend");
     setServerError("");
     try {
       await postJson("/users/login", values);

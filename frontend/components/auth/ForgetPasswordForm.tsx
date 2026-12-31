@@ -1,4 +1,4 @@
-﻿// Forgot password form. TODO: send the reset email from the backend.
+// Forgot password form. TODO: send the reset email from the backend.
 "use client";
 import "reflect-metadata";
 import Link from "next/link";
@@ -14,7 +14,7 @@ export function ForgetPasswordForm() {
   const [note, setNote] = useState("");
   const { register, handleSubmit, formState: { errors } } = useForm<ForgetPasswordDto>({ resolver });
   return (
-    <form noValidate onSubmit={handleSubmit(() => setNote("Password reset is not connected yet."))}>
+    <form noValidate onSubmit={handleSubmit(() => alert("Ready to send to backend"))}>
       <Field label="Email" error={errors.email?.message}>
         <input type="email" autoComplete="email" placeholder="you@example.com" {...register("email")} />
       </Field>

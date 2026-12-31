@@ -1,4 +1,4 @@
-﻿// Signup form. Rules are in lib/dto/register.dto.ts.
+// Signup form. Rules are in lib/dto/register.dto.ts.
 "use client";
 import "reflect-metadata";
 import { useRouter } from "next/navigation";
@@ -20,6 +20,7 @@ export function RegisterForm() {
   const [serverError, setServerError] = useState("");
 
   async function onSubmit({ confirmPassword, ...user }: RegisterDto) {
+    alert("Ready to send to backend");
     setServerError("");
     try {
       await postJson("/users/register", user);
