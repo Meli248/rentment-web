@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsString, Matches, MinLength, IsInt,Min } from 'class-validator';
+﻿import { IsEmail, IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -7,10 +7,6 @@ export class CreateUserDto {
 
   @IsEmail()
   email: string;
-
-  @IsString()
-  @MinLength(3)
-  username: string;
 
   @IsString()
   @MinLength(8, { message: 'Password must be at least 8 characters' })
@@ -22,8 +18,4 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   preferredLocation: string;
-
-  @IsInt()
-  @Min(1)
-  monthlyBudget: number;
 }

@@ -8,9 +8,6 @@ export class User {
   @Prop({ required: true, unique: true, lowercase: true })
   email: string;
 
-  @Prop({ required: true, unique: true })
-  username: string;
-
   @Prop({ required: true })
   password: string;
 
@@ -19,12 +16,6 @@ export class User {
 
     @Prop({ required: true })
   preferredLocation: string;
-
-  @Prop({ required: true })
-  monthlyBudget: number;
-
-  @Prop({ type: String, enum: ['tenant', 'landlord'], default: 'tenant' })
-  role: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

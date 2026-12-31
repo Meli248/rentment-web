@@ -1,4 +1,4 @@
-import { NestFactory } from '@nestjs/core';
+﻿import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
@@ -7,6 +7,7 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
 
+  app.enableCors({ origin: 'http://localhost:3000' });
   app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, transform: true }),
