@@ -1,28 +1,25 @@
-"use client";
-
+﻿"use client";
 import "reflect-metadata";
 import Link from "next/link";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { ForgetPasswordDto } from "@/lib/dto/forget-password.dto";
+import { Field } from "./Field";
 
 const resolver = classValidatorResolver(ForgetPasswordDto);
 
 export function ForgetPasswordForm() {
+  const [note, setNote] = useState("");
   const { register, handleSubmit, formState: { errors } } = useForm<ForgetPasswordDto>({ resolver });
-  const onValid = () => alert("Ready to send to backend");
-
   return (
-    <>
-      <form noValidate onSubmit={handleSubmit(onValid)}>
-        <div className="field">
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} />
-          {errors.email && <p role="alert" className="error">{errors.email.message}</p>}
-        </div>
-        <button type="submit" className="btn btn-primary">Send reset link</button>
-      </form>
-      <Link href="/login" className="auth-link center">Back to login</Link>
-    </>
+    <form noValidate onSubmit={handleSubmit(() => setNote("Password reset is not connected yet."))}>
+      <Field label="Email" error={errors.email?.message}>
+        <input type="email" autoComplete="email" placeholder="you@example.com" {...register("email")} />
+      </Field>
+      <button type="submit" className="a-btn">Send reset link</button>
+      <p role="status">{note}</p>
+      <Link href="/login" className="a-link">Back to sign in</Link>
+    </form>
   );
 }
